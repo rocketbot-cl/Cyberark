@@ -25,7 +25,41 @@ Para instalar librerias se debe ingresar por terminal a la carpeta "libs"
 """
 import os
 import sys
+import math
 import requests
+
+
+def request(method, url, timeout=None, **kwargs):
+    DEFAULT_CONNECT_TIMEOUT = 30
+    DEFAULT_READ_TIMEOUT = 300
+    GET_READ_TIMEOUT = 60
+
+    if timeout is None:
+        timeout = GetParams("timeout_opcional")
+    if timeout in (None, ""):
+        timeout = (DEFAULT_CONNECT_TIMEOUT,
+                   GET_READ_TIMEOUT if method.upper() == "GET" else DEFAULT_READ_TIMEOUT)
+    else:
+        message = "El timeout debe ser un número finito mayor que 0 segundos."
+        try:
+            values = timeout if isinstance(timeout, (tuple, list)) else (timeout, timeout)
+            if len(values) != 2:
+                raise ValueError
+            timeout = tuple(float(value) for value in values)
+        except (TypeError, ValueError, OverflowError):
+            raise ValueError(message)
+        if not all(math.isfinite(value) and value > 0 for value in timeout):
+            raise ValueError(message)
+
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Server did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as error:
+        raise Exception(f"Connection error: {error}")
+    
 import traceback
 
 # Add the libs folder to the system path
@@ -56,7 +90,7 @@ class Cyberark_Auth:
             "Content-Type": "application/json",
             "Authorization": self.cert
         }
-        r = requests.post(
+        r = request('POST', 
             logon_url,
             json=credentials,
             headers=headers,
@@ -81,7 +115,7 @@ class Cyberark_Auth:
         if limit:
             params["limit"] = limit
             
-        r = requests.get(
+        r = request('GET', 
             get_all_safes_url,
             headers=headers,
             params=params,
@@ -99,7 +133,7 @@ class Cyberark_Auth:
             "Content-Type": "application/json",
             "Authorization": self.cert
         }
-        r = requests.get(
+        r = request('GET', 
             get_safe_url,
             headers=headers,
             verify=self.verify_ssl
@@ -120,7 +154,7 @@ class Cyberark_Auth:
             "description": safe_description,
             "location": safe_location
         }
-        r = requests.post(
+        r = request('POST', 
             add_safe_url,
             json=safe,
             headers=headers,
@@ -150,7 +184,7 @@ class Cyberark_Auth:
         if safe_location:
             safe["location"] = safe_location
 
-        r = requests.put(
+        r = request('PUT', 
             update_safe_url,
             json=safe,
             headers=headers,
@@ -168,7 +202,7 @@ class Cyberark_Auth:
             "Content-Type": "application/json",
             "Authorization": self.cert
         }
-        r = requests.delete(
+        r = request('DELETE', 
             delete_safe_url,
             headers=headers,
             verify=self.verify_ssl
@@ -192,7 +226,7 @@ class Cyberark_Auth:
             "Authorization": self.cert
         }
 
-        r = requests.get(
+        r = request('GET', 
             get_accounts_url,
             headers=headers,
             verify=self.verify_ssl
@@ -208,7 +242,7 @@ class Cyberark_Auth:
             "Content-Type": "application/json",
             "Authorization": self.cert
         }
-        r = requests.get(
+        r = request('GET', 
             get_account_url,
             headers=headers,
             verify=self.verify_ssl
@@ -230,7 +264,7 @@ class Cyberark_Auth:
             "secretType": secret_type,
             "secret": secret
         }
-        r = requests.post(
+        r = request('POST', 
             add_account_url,
             json=account,
             headers=headers,
@@ -247,7 +281,7 @@ class Cyberark_Auth:
             "Content-Type": "application/json",
             "Authorization": self.cert
         }
-        r = requests.delete(
+        r = request('DELETE', 
             delete_account_url,
             headers=headers,
             verify=self.verify_ssl
@@ -263,7 +297,7 @@ class Cyberark_Auth:
             "Content-Type": "application/json",
             "Authorization": self.cert
         }
-        r = requests.post(
+        r = request('POST', 
             generate_password_url,
             headers=headers,
             verify=self.verify_ssl
@@ -279,7 +313,7 @@ class Cyberark_Auth:
             "Content-Type": "application/json",
             "Authorization": self.cert
         }
-        r = requests.get(
+        r = request('GET', 
             get_password_url,
             headers=headers,
             verify=self.verify_ssl
@@ -333,7 +367,7 @@ def getPasswordCCP(host, port, app_id, safe=None, folder=None, object_=None, use
     headers = {
         "Content-Type": "application/json",
         }
-    r = requests.get(
+    r = request('GET', 
         get_password_url,
         headers=headers
     )

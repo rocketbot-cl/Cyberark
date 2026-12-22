@@ -1,13 +1,18 @@
+
+
+
+
 # Cyberark
   
-Módulo para conectarse a Cyberark y manejar contraseñas 
+Módulo para conectarse a CyberArk y manejar contraseñas.  
 
-*Read this in other languages: [English](README.md), [Portugues](README.pr.md), [Español](README.es.md).*
+*Read this in other languages: [English](README.md), [Português](README.pr.md), [Español](README.es.md)*
 
 ## Como instalar este módulo
   
-__Descarga__ e __instala__ el contenido en la carpeta 'modules' en la ruta de Rocketbot.  
-
+Para instalar el módulo en Rocketbot Studio, se puede hacer de dos formas:
+1. Manual: __Descargar__ el archivo .zip y descomprimirlo en la carpeta modules. El nombre de la carpeta debe ser el mismo al del módulo y dentro debe tener los siguientes archivos y carpetas: \__init__.py, package.json, docs, example y libs. Si tiene abierta la aplicación, refresca el navegador para poder utilizar el nuevo modulo.
+2. Automática: Al ingresar a Rocketbot Studio sobre el margen derecho encontrara la sección de **Addons**, seleccionar **Install Mods**, buscar el modulo deseado y presionar install.  
 
 
 ## Overview
@@ -47,10 +52,11 @@ Eliminar Cuenta del Vault
 Genera una nueva contraseña para una cuenta existente. La contraseña se genera de acuerdo con la política de contraseñas definida en el sistema de destino.
 
 12. Obtener el valor de la contraseña  
-Recupera la contraseña o la clave SSH de una cuenta existente identificada por su ID de cuenta.  
+Recupera la contraseña o la clave SSH de una cuenta existente identificada por su ID de cuenta.
 
-13.  Obtener contraseña del Central Credential Provider
-Permite a las aplicaciones recuperar secretos del Central Credential Provider
+13. Obtener contraseña del Central Credential Provider  
+Permite a las aplicaciones recuperar secretos del Central Credential Provider  
+
 
 
 

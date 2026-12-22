@@ -1,14 +1,25 @@
+
+
+
+
 # Cyberark
   
-Módulo para conectarse a Cyberark y manejar contraseñas  
+Módulo para conectarse a CyberArk y manejar contraseñas.  
 
-*Read this in other languages: [English](Manual_Cyberark.md), [Portugues](Manual_Cyberark.pr.md), [Español](Manual_Cyberark.es.md).*
+*Read this in other languages: [English](Manual_Cyberark.md), [Português](Manual_Cyberark.pr.md), [Español](Manual_Cyberark.es.md)*
   
 ![banner](imgs/Banner_Cyberark.png)
 ## Como instalar este módulo
   
-__Descarga__ e __instala__ el contenido en la carpeta 'modules' en la ruta de Rocketbot.  
+Para instalar el módulo en Rocketbot Studio, se puede hacer de dos formas:
+1. Manual: __Descargar__ el archivo .zip y descomprimirlo en la carpeta modules. El nombre de la carpeta debe ser el mismo al del módulo y dentro debe tener los siguientes archivos y carpetas: \__init__.py, package.json, docs, example y libs. Si tiene abierta la aplicación, refresca el navegador para poder utilizar el nuevo modulo.
+2. Automática: Al ingresar a Rocketbot Studio sobre el margen derecho encontrara la sección de **Addons**, seleccionar **Install Mods**, buscar el modulo deseado y presionar install.  
 
+
+
+## Como usar este modulo
+
+Antes de usar el modulo, asegurese de tener acceso a la API de CyberArk Vault y los permisos necesarios para las operaciones que realizara. En Rocketbot Studio, comience con **Configure Cyberark credentials** e indique los datos de conexion. Despues de configurar la conexion, use los comandos para administrar cajas fuertes y cuentas, o para consultar y generar contrasenas, segun sus permisos.
 
 
 ## Descripción de los comandos
@@ -22,6 +33,7 @@ Configura credenciales para conectar con el API de Cyberark.
 |Contraseña|Contraseña para conectar con el API de Cyberark|********|
 |URL|URL del API de Cyberark|https://cyberark.example.com|
 |Asignar resultado a variable|Asignar resultado de la conexión a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener todas las Cajas fuertes
   
@@ -31,6 +43,7 @@ Obtener todas las Cajas fuertes del Vault de CyberArk
 |Filtrar por nombre|Filtra el resultado por el nombre de la Caja fuerte|nombre|
 |Cantidad de resultados|Cantidad de resultados máximos que se retornarán en la variable|25|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener Caja Fuerte
   
@@ -39,6 +52,7 @@ Obtener información sobre una Caja Fuerte específica en el Vault.
 | --- | --- | --- |
 |ID de la Caja Fuerte|URL ID de la Caja Fuerte|123456|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Añadir Caja fuerte
   
@@ -49,6 +63,7 @@ Añade una nueva Caja fuerte al Vault. El usuario debe tener permisos para añad
 |Descripción de la Caja fuerte|Descripción de la nueva Caja fuerte|Caja fuerte de prueba|
 |Ubicación de la Caja fuerte|Ubicación de la nueva Caja fuerte. Por defecto es la ruta raíz.|//|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Actualizar Caja fuerte
   
@@ -60,6 +75,7 @@ Actualiza una sola Caja fuerte en el Vault de CyberArk
 |Nueva descripción de la Caja fuerte|Nueva descripción que se le asignará a la Caja fuerte|NUEVA-DESCRIPCION|
 |Nueva ubicación de la Caja fuerte|Nueva ubicación que se le asignará a la Caja fuerte|//|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Eliminar Caja fuerte
   
@@ -68,6 +84,7 @@ Eliminar Caja fuerte del Vault
 | --- | --- | --- |
 |ID de la Caja Fuerte|URL ID de la Caja Fuerte|123456|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener todas las cuentas
   
@@ -77,6 +94,7 @@ Obtener una lista de todas las cuentas en el Vault
 |Filtrar por nombre|Filtra el resultado por el nombre de la cuenta|nombre|
 |Cantidad de resultados|Cantidad de resultados máximos que se retornarán en la variable|25|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener cuenta
   
@@ -85,6 +103,7 @@ Obtener información sobre una cuenta identificada por su ID
 | --- | --- | --- |
 |ID de la cuenta|ID de la cuenta|123456|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Añadir Cuenta
   
@@ -97,6 +116,7 @@ Añade una nueva cuenta privilegiada o clave SSH al Vault
 |Secret type|Tipo de secreto que se almacenará en la cuenta|key|
 |Secret|Secreto que se almacenará en la cuenta|********|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Eliminar Cuenta
   
@@ -105,6 +125,7 @@ Eliminar Cuenta del Vault
 | --- | --- | --- |
 |ID de la cuenta|ID de la cuenta que será eliminada|123456|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Generar contraseña
   
@@ -113,6 +134,7 @@ Genera una nueva contraseña para una cuenta existente. La contraseña se genera
 | --- | --- | --- |
 |ID de la cuenta|ID de la cuenta que será eliminada|123456|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener el valor de la contraseña
   
@@ -121,6 +143,7 @@ Recupera la contraseña o la clave SSH de una cuenta existente identificada por 
 | --- | --- | --- |
 |ID de la cuenta|ID de la cuenta que será eliminada|123456|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener contraseña del Central Credential Provider
   
@@ -135,3 +158,4 @@ Permite a las aplicaciones recuperar secretos del Central Credential Provider
 |Objeto|Especifica el nombre del objeto contraseña a recuperar.|MonthlyBilling|
 |Nombre de Usuario|Define criterios de búsqueda según la propiedad de cuenta de nombre de usuario asignada.|user|
 |Asignar resultado a variable|Asignar resultado a variable|result|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
